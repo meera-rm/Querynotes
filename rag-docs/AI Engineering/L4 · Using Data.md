@@ -1,4 +1,9 @@
-# Lesson 4 — Using Data
+---
+source_type: my-notes
+source_file: studynotes/L4 · Using Data.md
+---
+
+#  Using Data
 
 How you split, rebalance, version and validate data decides whether your evaluation tells the truth about production — so choose splits based on how records are related and what the model will face live.
 

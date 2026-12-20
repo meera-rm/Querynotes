@@ -1,6 +1,11 @@
+---
+source_type: my-notes
+source_file: studynotes/AI Notes.md
+---
+
 # AI Engineering — Lesson Notes
 
-Nov 6, 2026 · @Meera Ramesh
+
 
 ## Overview
 

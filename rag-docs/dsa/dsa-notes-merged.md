@@ -1,15 +1,15 @@
 ---
-title: DSA-COMPLETE-NOTES
+title: DSA Notes
 topic: dsa
 source_type: my-notes
-source_file: STUDYNOTEs/DSA-COMPLETE-NOTES.md
+source_file: studynotes/dsa-notes-merged.md
 ---
 
 # DSA — Complete Notes, Solved in JavaScript, Python and Java
 
 > One pattern per part. Every problem solved three times — JavaScript, Python, Java — because the
 > algorithm is the same and only the idioms differ, and seeing that is half the point.
-> Companion to `STUDY-GUIDE-DAILY-TRACKS.md`, where this is the 08:00 block, every day, for twelve weeks.
+> Designed as a daily 08:00 study block, every day, for twelve weeks.
 
 **Which language to interview in:** Python. Least syntax between you and the idea. Java is here
 because `user-service` is Java and some companies mandate it. JavaScript is here because it's the
@@ -83,7 +83,7 @@ trainable, and it's the one most people skip.
 
 ### The Seven Steps
 
-From Duke's Programming Fundamentals course. **Steps 1–4 happen on paper. Never start at step 5.**
+**Steps 1–4 happen on paper. Never start at step 5.**
 
 | # | Step | What it means |
 |---|---|---|
@@ -100,8 +100,6 @@ makes the hidden steps visible so you can generalise them. Jumping to step 5 mea
 algorithm you haven't worked out yet, which is why it feels like staring at a blank editor.
 
 ### What to do when stuck
-
-From *Think Like a Programmer* by V. Anton Spraul.
 
 | Strategy | What it means | Example |
 |---|---|---|
@@ -235,7 +233,7 @@ Struggling past 35 minutes teaches nothing. Struggling for 30 minutes and then r
 
 ### Log every problem
 
-`dsa/log.md`:
+Log file:
 
 ```markdown
 | Date | Problem | Pattern | Min | Unaided | Insight | Re-solve |
@@ -4907,7 +4905,7 @@ An interviewer who hears that has already decided you're competent, before you w
 
 ## 27. The 55-Problem Tracker
 
-Weeks follow the DSA column of `plans/DAILY-TOPICS-SCHEDULE.md`. Log each in `dsa/log.md`. Re-solve anything marked ✗ three days later.
+Weeks follow the DSA column of the daily topics schedule. Log each problem in the log file. Re-solve anything marked ✗ three days later.
 
 | # | Problem | Pattern | Wk | Difficulty | Solved | Re-solve |
 |---|---|---|---|---|---|---|
@@ -5019,46 +5017,182 @@ specific.
 
 ---
 
-## Sources
-
-- `java-springboot-complete-notes/JAVA-COMPLETE-NOTES.md` **Part 23** — Problem Solving: DSA Patterns
-  and Complexity. Searching, sorting, the data-structure complexity table, the core patterns and the
-  problem-solving method. The seed this file grew from.
-- `dsa/logic-building-study-guide.html` — the source for **§0, Logic Before DSA**: the Seven Steps
-  (from Duke's Programming Fundamentals course), the stuck-strategies table (from *Think Like a
-  Programmer* by V. Anton Spraul), trace tables, the language traps and the two-week on-ramp.
-- `dsa/1788750814842.pdf` — "25 DSA Patterns That Solve 80% of Coding Interview Problems" by
-  **@AdarsChetan**. Used as a taxonomy to audit coverage; it's what identified §16–§24 as gaps.
-  The pattern map in §25 follows its numbering.
-- **Problem set:** NeetCode 150 pattern order, trimmed to 55 problems across 12 weeks.
-- **Language idioms:** cross-checked against `javascriptnotes/JAVASCRIPT-COMPLETE-NOTES.md`,
-  `Python  Notes and Interview/PYTHON-LEARNING-NOTES.md` and `JAVA-COMPLETE-NOTES.md` Parts 16 and 19.
-
-### Further reading, not reproduced here
-
-`dsa/DSA_Complete_Interview_Guide_1760994845.pdf` is **"Data Structures and Algorithms Made Easy" by
-Narasimha Karumanchi** (CareerMonk Publications, 2017) — a commercially published, copyrighted book
-carrying an explicit all-rights-reserved notice. Its text, problem sets and diagrams are **not**
-reproduced in this file, and shouldn't be.
-
-It's a good reference, so here's a map from this file to its chapters when you want to go deeper.
-Read it there; write your own notes from it.
-
-| This file | That book |
-|---|---|
-| §2 Complexity · §21 Master Theorem, amortized | Ch 1 — Introduction (1.13–1.28) |
-| §13 Backtracking | Ch 2 — Recursion and Backtracking |
-| §10, §18 Linked lists, fast/slow | Ch 3 — Linked Lists |
-| §8, §19 Stack, monotonic queue | Ch 4 — Stacks · Ch 5 — Queues |
-| §11 Trees | Ch 6 — Trees |
-| §12 Heap | Ch 7 — Priority Queues and Heaps |
-| §22 Union-Find | Ch 8 — Disjoint Sets ADT |
-| §14 Graphs | Ch 9 — Graph Algorithms |
-| §21 Sorting · §9 Binary search | Ch 10 — Sorting · Ch 11 — Searching |
-| §12.1 Quickselect | Ch 12 — Selection Algorithms |
-| §5 Hashing | Ch 14 — Hashing |
-| §23 Trie · string problems | Ch 15 — String Algorithms |
-| §20 Greedy · §21 Divide and conquer · §15 DP | Ch 16–19 — Algorithm Design Techniques |
-
 Every solution here is written to be typed from memory in an interview — no library shortcuts that
 hide the algorithm, and the language-specific traps called out where they bite.
+
+---
+
+# Part 3 — Additional material 
+
+Only the material that is not already in Parts 0–2 is added here. Per-pattern JavaScript templates that repeat sections 5–15 above are not repeated here.
+
+## 3.1 Reverse a section of a linked list (JavaScript)
+
+Reversing the whole list is in §10.1. This version reverses only positions `left` to `right` (1-based). The dummy node means the head can change safely.
+
+```js
+function reverseBetween(head, left, right) {
+  const dummy = new ListNode(0, head);
+  let before = dummy;
+  for (let i = 1; i < left; i++) before = before.next;   // node just before position `left`
+
+  let curr = before.next;
+  for (let i = 0; i < right - left; i++) {
+    const moving = curr.next;            // take the next node...
+    curr.next = moving.next;
+    moving.next = before.next;           // ...and put it at the front of the reversed section
+    before.next = moving;
+  }
+  return dummy.next;
+}
+```
+
+**Traps:** forgetting to save `next` first; returning `head` instead of `prev` after a full reversal; no dummy node when `left` is 1.
+**Practice:** Reverse Linked List II (92), Swap Nodes in Pairs (24), Reverse Nodes in k-Group (25), Palindrome Linked List (234).
+**Complexity:** O(n) time, O(1) space.
+
+## 3.2 Shortest path with Dijkstra (JavaScript)
+
+**Use it when:** edges have weights and you want the cheapest route from one node to every other. With unweighted edges, plain BFS is enough. Dijkstra needs **non-negative** weights. Negative weights need Bellman-Ford.
+
+**Idea:** keep the best known distance to each node. Repeatedly take the unfinished node with the smallest distance from a min-heap and try to improve its neighbours. JavaScript has no built-in heap, so write a small one.
+
+```js
+class MinHeap {
+  constructor() { this.a = []; }
+  get size() { return this.a.length; }
+  push(item) {                            // item is [priority, value]
+    const a = this.a; a.push(item);
+    let i = a.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (a[p][0] <= a[i][0]) break;
+      [a[p], a[i]] = [a[i], a[p]]; i = p;
+    }
+  }
+  pop() {
+    const a = this.a; const top = a[0]; const last = a.pop();
+    if (a.length) {
+      a[0] = last;
+      let i = 0;
+      while (true) {
+        let l = 2 * i + 1, r = l + 1, m = i;
+        if (l < a.length && a[l][0] < a[m][0]) m = l;
+        if (r < a.length && a[r][0] < a[m][0]) m = r;
+        if (m === i) break;
+        [a[m], a[i]] = [a[i], a[m]]; i = m;
+      }
+    }
+    return top;
+  }
+}
+
+// edges: [from, to, weight]; nodes are 1..n. Returns the distance to every node.
+function dijkstra(n, edges, source) {
+  const graph = Array.from({ length: n + 1 }, () => []);
+  for (const [u, v, w] of edges) graph[u].push([v, w]);
+
+  const dist = Array(n + 1).fill(Infinity);
+  dist[source] = 0;
+  const heap = new MinHeap();
+  heap.push([0, source]);
+
+  while (heap.size) {
+    const [d, node] = heap.pop();
+    if (d > dist[node]) continue;          // stale entry: a better route was already found
+    for (const [next, w] of graph[node]) {
+      if (d + w < dist[next]) {
+        dist[next] = d + w;
+        heap.push([dist[next], next]);
+      }
+    }
+  }
+  return dist;
+}
+
+// Network Delay Time: time until every node has the signal, or -1 if some node is unreachable
+function networkDelay(times, n, k) {
+  const dist = dijkstra(n, times, k).slice(1);
+  const worst = Math.max(...dist);
+  return worst === Infinity ? -1 : worst;
+}
+```
+
+**Traps:** skipping the stale-entry check (still correct, but slower); using Dijkstra with negative weights; treating unreachable nodes as 0 instead of `Infinity`.
+**Practice:** Network Delay Time (743), Cheapest Flights Within K Stops (787), Path With Minimum Effort (1631), Swim in Rising Water (778), Path with Maximum Probability (1514).
+**Complexity:** O((V + E) log V) with a heap.
+
+## 3.3 Your current problems → pattern
+
+| Problem | Pattern | Recognition thought |
+|---|---|---|
+| Two Sum | HashMap + complement | For the current x, need target − x. Have I seen it? |
+| Two Sum II | Two pointers | Sorted, and the pair must hit a target. |
+| Valid Palindrome | Two pointers | Compare opposite ends after skipping non-alphanumerics. |
+| Group Anagrams | HashMap + signature | Group strings that share the same canonical form. |
+| Top K Frequent | Frequency map + bucket or heap | Count first, then select the best K. |
+| Product of Array Except Self | Prefix and suffix | Answer at i = information to the left of i × information to the right of i. |
+
+## 3.4 JavaScript traps
+
+- **Loop boundary:** use `i < nums.length`, not `i <= nums.length`.
+- **Block scope:** `let i` inside a `for` is scoped to that loop. Use braces where needed.
+- **Assignment vs comparison:** `=` assigns; `===` compares.
+- **Map:** `map.set(k, v)`, `map.get(k)`, `map.has(k)`, `map.size`.
+- **Set:** `set.add(v)`, `set.has(v)`, `set.size`. Iterate with `for...of`.
+- **Falsy index 0:** do not write `if (seen[x])` when 0 is a valid stored value. Use `Map.has` or `x in object`.
+- **Queue performance:** for BFS on large inputs, use an array with a head index instead of repeated `Array.shift()`.
+- **Deep copy:** `JSON.parse(JSON.stringify(x))` loses or changes unsupported values and drops Map and Set. `structuredClone` handles many more built-in types.
+- **Object identity:** two separately created arrays or objects are different Map or Set keys, even when their contents match.
+
+## 3.5 Problem-solving checklist
+
+1. What exactly is the output: a pair, a count, a maximum or minimum, a path, a group, a boolean?
+2. What special property is given: sorted, contiguous, unique, a tree, a graph, positive values, K?
+3. What is the brute-force solution?
+4. What work does the brute force repeat?
+5. Can a Map or Set remember that work?
+6. Does sorted order justify two pointers or binary search?
+7. Is the region contiguous, which suggests a sliding window or prefix sum?
+8. Is this "all possibilities", which suggests backtracking?
+9. Are the same states solved repeatedly, which suggests DP?
+10. State the invariant before coding: what must stay true while the loop or recursion runs?
+
+## 3.6 Flashcards
+
+**Step 1 of the Seven Steps?** Solve one small example by hand, before touching any code.
+
+**Why write down exactly what you did?** Your hand solution already contains the algorithm. Writing it down makes the hidden steps visible so you can generalize them.
+
+**What does "generalize" mean?** Replace specific values with rules that work for any input. "Compare with [" becomes "compare with the most recent opener."
+
+**When should you start writing code?** Only after your steps pass hand tests on edge cases.
+
+**Which edge cases should you test by hand every time?** Empty input, a single item, duplicates or all-same values, zero or negatives, and very large input.
+
+**What is the "restate" strategy?** Rewrite the problem in your own words and name the exact output. Two Sum becomes "for each number, does target minus it exist?"
+
+**What is the "reduce" strategy?** Drop a constraint, solve the easier version, then add the constraint back.
+
+**What is the "divide" strategy?** Split the problem into subproblems you can solve separately, like parse, then process, then format.
+
+**Brackets and undo/redo share one pattern. What is it?** "Most recent first", which means a stack. That is the analogy strategy.
+
+**Stuck for 20+ minutes on one approach. What now?** Switch strategy (restate, reduce, or a smaller example) or take a short break. Note exactly where you got stuck.
+
+**What is a trace table?** A table with one column per variable and one row per executed step, showing each value as the code runs.
+
+**Why trace instead of just running the code?** Running tells you the answer is wrong. Tracing tells you which line and which value made it wrong.
+
+**Why write a brute-force solution first?** It gives you a correct baseline to test against and shows where the repeated work is.
+
+**What signal tells you to use a hash map or set?** You keep searching for something you have already seen. Remember it once, then look it up instantly.
+
+**Nested loops over n items cost roughly how much?** About n × n steps, written O(n²).
+
+**JavaScript: what do `0 || 5` and `0 ?? 5` return?** `0 || 5` returns 5, because `||` treats 0, "" and false as missing. `0 ?? 5` returns 0, because `??` only replaces null and undefined.
+
+**JavaScript: why use Map instead of a plain object for counting?** Map keeps key types (1 and "1" stay different), has `.size`, and has no inherited keys. Objects turn every key into a string.
+
+**Java: what is the difference between `==` and `.equals()` for Strings?** `==` checks whether both are the same object in memory. `.equals()` checks whether the text is the same. Use `.equals()`.
+

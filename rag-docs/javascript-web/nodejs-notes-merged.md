@@ -1,40 +1,14 @@
 ---
-title: NODEJS-COMPLETE-NOTES
-topic: javascript-web
+title: Node.js Notes — Merged
+topic: nodejs
+note_kind: study-notes
 source_type: my-notes
-source_file: STUDYNOTEs/NODEJS-COMPLETE-NOTES.md
+source_file: studynotes/nodejs-notes-merged.md
 ---
 
-# Node.js + Express.js — Complete Beginner Notes
+# Node.js Notes — Merged
 
-**Compiled from every PDF in `nodejsnotesfolder/` (read-only; no source file was modified).**
-
-## About the sources
-
-| File | Pages | Content |
-|---|---|---|
-| `1688581742241.pdf` and `1688581742241 (1).pdf` | 45 | Identical copies. Handwritten "Complete Notes on Node.js" — cover, index, notebook pages 1–42 |
-| `1752211828477.pdf` | 86 | Same handwritten notebook, **complete**: cover, index, notebook pages 1–83 |
-| `1755022766998.pdf` and `nodejsnotes.pdf` | 86 | Identical copies of the same complete Node.js notebook |
-| `1770624422879.pdf` | 51 | Handwritten **Express.js** notebook — cover, index, pages 1–50 |
-
-So there are only **two distinct notebooks**: one on Node.js (83 pages) and one on Express.js (50 pages). Everything else is a duplicate.
-
-Both notebooks are credited to: *Mayuri Kishor Khavche (Software Engineer)* — Instagram @codes.learning, YouTube "Point of Programming", Telegram Codeslearning. The material follows the JavaTpoint Node.js/Express.js tutorial, so all examples use "JavaTpoint" strings and `javatpoint` sample data.
-
-**Note on interview questions:** you asked me to separate the notes from the interview questions. **None of the PDFs contain interview questions** — all six files are tutorial notes. To still give you that section, Part C below is an interview Q&A built *only* from the facts written in these two notebooks; it is clearly marked as derived, not transcribed.
-
-**One gap in the source:** the Express notebook jumps from handwritten page 45 to page 47 (page 46 is not in the scan). Nothing else is missing.
-
----
-
-# How to read this document
-
-- **Part A — Node.js** (notebook 1, pages 1–83): what Node is, core modules, files, streams, buffers, events, databases.
-- **Part B — Express.js** (notebook 2, pages 1–50): the web framework built on top of Node.
-- **Part C — Interview questions** derived from Parts A and B.
-
-Each part goes in the same order as the notebooks, so you can learn step by step. Code is shown exactly as written in the notes (they use the older `var` / `new Buffer` style; modern equivalents are pointed out in the *Modern note* boxes so you are not confused when you read today's documentation).
+# Part 1 — Node.js notes
 
 ---
 
@@ -86,7 +60,7 @@ Source files are written in JavaScript and saved with the **`.js`** extension. T
 File: `console_example1.js`
 
 ```js
-console.log("Hello JavaTpoint");
+console.log("Hello there");
 ```
 
 Run it from the Node.js command prompt:
@@ -98,7 +72,7 @@ node console_example1.js
 Output:
 
 ```
-Hello JavaTpoint
+Hello there
 ```
 
 ### Second example — web based (page 5–6)
@@ -2763,7 +2737,7 @@ It will create a **`package.json`** file in the `myapp` folder, and the data is 
   "description": "This is my first app.",
   "main": "myapp.js",
   "scripts": { "test": "No" },
-  "author": "Sonoo",
+  "author": "author name",
   "license": "ISC"
 }
 ```
@@ -2771,8 +2745,6 @@ It will create a **`package.json`** file in the `myapp` folder, and the data is 
 ---
 
 ## B12. Template engines and Pug (Express pages 47–50)
-
-*(The scan skips handwritten page 46; the topic continues here.)*
 
 ### Using template engines with Express
 

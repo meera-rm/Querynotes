@@ -44,45 +44,44 @@ from rag_common import MIN_RERANK_SCORE, cite
 
 # expect = words that should appear in a top-5 source_file (any one counts). None = should be refused.
 TESTS = [
-    ("What is the difference between WHERE and HAVING?",   ["SQL-Interview", "SQL-Complete"]),
-    ("How does LEFT JOIN work?",                            ["SQL-Complete", "SQL-Interview"]),
-    ("What does strict turn on in tsconfig?",               ["TS-COMPLETE", "2026-10-08", "typescript-unions"]),
-    ("Explain the difference between @Component and @Bean", ["JAVA-INTERVIEW", "JAVA-COMPLETE"]),
-    ("What does @Transactional do in Spring?",              ["JAVA-INTERVIEW", "JAVA-COMPLETE", "jhu784"]),
-    ("How does a HashMap work internally in Java?",         ["JAVA", "DSA"]),
-    ("What is the useEffect hook in React?",                ["REACT"]),
-    ("How does the JavaScript event loop work?",            ["JAVASCRIPT", "NODEJS"]),
-    ("When should I use the two pointers technique?",       ["DSA", "logic-building"]),
-    ("What is consistent hashing?",                         ["SYSTEM-DESIGN", "systemdesign"]),
-    ("Explain the CAP theorem",                             ["SYSTEM-DESIGN", "systemdesign", "JAVA"]),
-    ("How do I use groupby in pandas?",                     ["pandas"]),
+    ("What is the difference between WHERE and HAVING?",   ["sql-notes-merged"]),
+    ("How does LEFT JOIN work?",                            ["sql-notes-merged"]),
+    ("What does strict turn on in tsconfig?",               ["typescript-notes-merged", "2026-10-08"]),
+    ("Explain the difference between @Component and @Bean", ["java-notes-merged"]),
+    ("What does @Transactional do in Spring?",              ["java-notes-merged", "spring-boot-topics-summary"]),
+    ("How does a HashMap work internally in Java?",         ["java-notes-merged", "dsa-notes-merged"]),
+    ("What is the useEffect hook in React?",                ["react-notes-merged"]),
+    ("How does the JavaScript event loop work?",            ["javascript-notes-merged", "nodejs-notes-merged"]),
+    ("When should I use the two pointers technique?",       ["dsa-notes-merged"]),
+    ("What is consistent hashing?",                         ["system-design-merged"]),
+    ("Explain the CAP theorem",                             ["system-design-merged", "java-notes-merged"]),
+    ("How do I use groupby in pandas?",                     ["pandas-notes-merged"]),
     # --- exact terms (embeddings can blur these) ---
-    ("What is the difference between RANK and DENSE_RANK?", ["SQL-Complete", "SQL-Interview", "SQL (1)", "sqlinterviews"]),
-    ("What does COALESCE do in SQL?",                       ["SQL-Complete", "SQL-Interview", "concepts/"]),
-    ("When should I use ExecutorService in Java?",          ["javamultithreading", "JAVA-"]),
-    ("What does the volatile keyword do in Java?",          ["javamultithreading", "JAVA-"]),
-    ("How does Promise.all work?",                          ["JAVASCRIPT", "concepts/"]),
-    ("How do I fill missing values with fillna in pandas?", ["pandas"]),
+    ("What is the difference between RANK and DENSE_RANK?", ["sql-notes-merged"]),
+    ("What does COALESCE do in SQL?",                       ["sql-notes-merged"]),
+    ("When should I use ExecutorService in Java?",          ["java-notes-merged"]),
+    ("What does the volatile keyword do in Java?",          ["java-notes-merged"]),
+    ("How does Promise.all work?",                          ["javascript-notes-merged"]),
+    ("How do I fill missing values with fillna in pandas?", ["pandas-notes-merged"]),
 
     # --- paraphrased: no keyword from the notes in the question ---
-    ("How do I find customers who never placed an order?",  ["SQL-Complete", "SQL-Interview"]),
-    ("How do I stop a function from firing on every keystroke?", ["debounc"]),#["JAVASCRIPT-INTERVIEW", "REACT-COMPLETE"]
-    ("How can React skip recalculating an expensive value on every render?", ["REACT", "JAVASCRIPT-COMPLETE", "TS-COMPLETE"]),
-    ("Why should a bank transfer be all-or-nothing in a database?", ["SQL-Complete", "SQL-Interview", "MongoDB", "JAVA-", "ACID"]),
-
-    # --- answers mostly in books or OCR files ---
-    ("What are the stages of a MongoDB aggregation pipeline?", ["MongoDB", "SQL-Interview", "topmate"]),
-    ("How do I read a CSV file into a PySpark DataFrame?",  ["pyspark"]),
-    ("What is XSS and how do you prevent it?",              ["security", "JAVA-", "jhu784", "GoldmanSachs"]),
-    ("What is Spring Boot Actuator used for?",              ["tutorialspoint", "JAVA-", "jhu784"]),
-    ("How does database sharding work?",                    ["MongoDB", "systemdesign", "JAVA-"]),
+    ("How do I find customers who never placed an order?",  ["sql-notes-merged"]),
+    ("How do I stop a function from firing on every keystroke?", ["debounc"]),
+    ("How can React skip recalculating an expensive value on every render?", ["react-notes-merged", "javascript-notes-merged", "typescript-notes-merged"]),
+    ("Why should a bank transfer be all-or-nothing in a database?", ["sql-notes-merged", "mongodb-notes", "java-notes-merged", "ACID"]),
+    ("What is a baseline model in machine learning?",       ["AI Notes"]),
+    ("What is debouncing vs throttling?",                    ["javascript-notes-merged", "react-notes-merged"]),
+    # --- answers mostly in merged notes from former books or OCR files ---
+    ("What are the stages of a MongoDB aggregation pipeline?", ["mongodb-notes", "sql-notes-merged", "system-design-merged"]),
+    ("How do I read a CSV file into a PySpark DataFrame?",  ["pyspark-notes-merged"]),
+    ("What is XSS and how do you prevent it?",              ["web-security-notes-merged", "java-notes-merged"]),
+    ("What is Spring Boot Actuator used for?",              ["spring-boot-topics-summary", "java-notes-merged"]),
+    ("How does database sharding work?",                    ["mongodb-notes", "system-design-merged", "java-notes-merged"]),
 
     # --- AI notes ---
     ("What is a transformer in AI?",                        None),
-    #("What is a transformer in AI?",                        ["learning-guide", "digital-twin"]
     # --- should be refused (not in rag-docs) ---
     ("How does the Rust borrow checker work?",              None),
-    ("What is a baseline model in machine learning?",       None),
     ("How do I bake sourdough bread?",                      None),
    
 ]
@@ -94,7 +93,7 @@ def run():
     for question, expect in TESTS:
         hits = retrieve(question, use_rerank=True, use_rewrite=False)# use_rewrite=True so evals stay fast, and turn it on only when you’re testing rewrite changes.
         best = hits[0][1] if hits else 0.0
-        sources = [f"{cite(doc)} {doc.page_content[:120]}" for doc, _ in hits]
+        sources = [f"{cite(doc)} {doc.page_content}" for doc, _ in hits]  # full chunk text
 
         if expect is None:                       # should be refused
             n_uncovered += 1

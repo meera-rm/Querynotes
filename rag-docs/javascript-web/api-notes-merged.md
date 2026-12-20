@@ -1,11 +1,14 @@
 ---
-title: API-COMPLETE-NOTES
-topic: javascript-web
+title: API Notes — Merged
+topic: api
+note_kind: study-notes
 source_type: my-notes
-source_file: STUDYNOTEs/API-COMPLETE-NOTES.md
+source_file: studynotes/api-notes-merged.md
 ---
 
-# API & REST — Complete Study Notes
+# API Notes — Merged
+
+# Part 1 — API notes
 
 ---
 
@@ -620,11 +623,3 @@ ingestion job (paginate, rate limit, retry, land raw JSON to S3, then flatten wi
 Answers 1–7 are in these notes. 8–10 are the ones that separate a junior from a senior — write your own
 answer first, then ask for a grade.
 
----
-
-## Sources
-- `api/restapi.pdf` — *Master REST APIs Before Your Next Interview*, Touseef Asif (§1–7)
-- `api/different aPi.pdf` — *Types of APIs*, @MohitDecodes (§8)
-- `api/free apis.pdf` — *25+ Free APIs You Should Know*, @MohitDecodes (§9)
-
-Related: [[NODEJS-COMPLETE-NOTES]] · [[java-springboot-complete-notes]] · [[REACT-COMPLETE-NOTES]]

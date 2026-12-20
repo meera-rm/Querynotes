@@ -1,3 +1,6 @@
+# Differs from learningsnippets/eval_answers.py: uses one judge (llama3.1:8b), checks groundedness against a list of facts
+# (not claim by claim), and also checks relevance and retrieval. It has no multi-judge disagreement check and no comparison
+# with hand grades. Writes my_eval_results.json and my_eval_log.csv.
 import os
 import warnings
 os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"   # hides "Loading weights" bars

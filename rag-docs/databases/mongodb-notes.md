@@ -3,6 +3,7 @@ title: MongoDB — study notes
 topic: databases
 source_type: my-notes
 note_kind: study-notes
+source_file: studynotes/mongodb-notes.md
 ---
 
 # MongoDB — Study Notes

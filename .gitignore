@@ -6,7 +6,7 @@
 __pycache__/
 .DS_Store
 chroma_db/
-
-
-
-docs/
+rags-docs-excluded/
+docs original/
+_archive
+CHANGES.md
