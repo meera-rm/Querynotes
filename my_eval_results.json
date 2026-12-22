@@ -1,7 +1,7 @@
 [
   {
     "question": "What is ACID?",
-    "answer": "ACID stands for Atomicity, Consistency, Isolation, and Durability. It is a set of properties that guarantee reliable processing of database transactions, ensuring data integrity and reliability [1].\n\n- **Atomicity** ensures that a transaction is treated as a single unit of work; either all operations are completed successfully, or none are applied if any part of the transaction fails [1][2].\n- **Consistency** ensures that a transaction brings the database from one valid state to another, maintaining the integrity of the database [1][2].\n- **Isolation** ensures that concurrent transactions do not interfere with each other, meaning that each transaction is executed in an isolated environment [1][2].\n- **Durability** ensures that once a transaction is committed, its changes are permanent and survive system failures, such as crashes [1][2].\n\nThese properties collectively ensure that database transactions are processed reliably and without damaging data integrity [1].",
+    "answer": "ACID stands for Atomicity, Consistency, Isolation, and Durability. These properties guarantee reliable processing of database transactions by ensuring:\n\n- **Atomicity**: A transaction is treated as a single unit of work; either all or none of the changes are applied [1][3].\n- **Consistency**: A transaction brings the database from one valid state to another, respecting all defined constraints [1][3].\n- **Isolation**: Concurrent transactions do not interfere with each other, meaning they do not see each other's half-finished work [1][3].\n- **Durability**: Once a transaction is committed, its changes are permanent and survive system failures [1][3].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -12,7 +12,7 @@
   },
   {
     "question": "How does LEFT JOIN work?",
-    "answer": "A LEFT JOIN returns all records from the left table and the matching records from the right table. If there is no match, the result contains NULL values from the right table [1].\n\nFor example, consider the following SQL query:\n```sql\nSELECT e.name, d.department_name\nFROM employees e\nLEFT JOIN departments d ON e.department_id = d.department_id;\n```\nThis query returns all employee names; where no department is assigned, `department_name` shows NULL [1].\n\nYou would use a LEFT JOIN instead of an INNER JOIN when you want to include all records from the left table even if there is no matching record on the right [1, 5].",
+    "answer": "A LEFT JOIN returns every row from the left table and the matching rows from the right table. If there is no match, the right-side columns are filled with NULL values. This type of join is useful when you need to ensure that all rows from the left table are included in the result set, even if there are no corresponding rows in the right table [1].\n\nFor example, to list all customers and their transactions, even if they haven't made any transactions, you would use a LEFT JOIN:\n\n```sql\nSELECT c.customer_id, c.name, t.transaction_id, t.amount\nFROM customers c\nLEFT JOIN transactions t ON c.customer_id = t.customer_id;\n```\n\nIn this query, all customers are listed, and transactions are included only if they exist. Customers without transactions will have NULL values in the transaction columns [1].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -23,7 +23,7 @@
   },
   {
     "question": "What is the difference between WHERE and HAVING?",
-    "answer": "The `WHERE` clause filters individual rows before the data is grouped or aggregated, whereas the `HAVING` clause filters groups of rows after the data has been grouped and aggregated using `GROUP BY`. You cannot use aggregate functions in `WHERE`, but you can use them in `HAVING`.\n\nFor example, if you want to filter departments with more than 2 employees, you would use `HAVING`:\n```sql\nSELECT Dept, COUNT(*) FROM Employee GROUP BY Dept HAVING COUNT(*) > 2;\n```\nThis query first groups the data by department and then applies the `HAVING` condition to filter out groups with fewer than 3 employees.\n\n[2], [4]",
+    "answer": "`WHERE` filters rows before grouping, and it cannot use aggregate functions. In contrast, `HAVING` filters groups after grouping and can use aggregate functions to filter based on the results of the aggregation [2].\n\n| Aspect | WHERE | HAVING |\n|--------|-------|--------|\n| When it applies | Before grouping, on rows | After grouping, on groups |\n| Aggregates allowed | No | Yes |\n| Used with | `SELECT`, `UPDATE`, `DELETE` | `SELECT` with `GROUP BY` |\n\nFor example, to find departments with more than 2 employees, you would use `HAVING` because it filters groups after grouping based on an aggregate function:\n\n```sql\nSELECT Dept, COUNT(*) AS Total_Employees\nFROM Employee\nGROUP BY Dept\nHAVING COUNT(*) > 2;\n```\n\nThis query filters groups after the rows have been grouped by department and the count of employees in each department has been calculated [2].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -34,7 +34,7 @@
   },
   {
     "question": "What is the difference between RANK and DENSE_RANK?",
-    "answer": "**Difference between RANK() and DENSE_RANK():**\n\n- **RANK()** assigns a unique rank to each row, but skips the next rank when there are duplicates, creating gaps in the ranking sequence. For example, if two rows have the same rank, the next row will be ranked after the gap created by the skipped rank [1][2].\n\n- **DENSE_RANK()** assigns a rank without skipping numbers for duplicates, meaning there are no gaps in the ranking sequence. If two rows have the same rank, the next row will immediately follow with the next sequential number [1][2].\n\n- **Performance**: RANK() is slower than DENSE_RANK() because it doesn't skip ranks, whereas DENSE_RANK() is faster as it doesn't create gaps [1][2].\n\n- **Use Case**: RANK() is typically used for competition rankings where skipped ranks are meaningful, while DENSE_RANK() is more suitable for class rankings where consecutive numbers are preferred [2].",
+    "answer": "`RANK()` assigns a unique rank to each row but skips the next rank after duplicates, creating gaps in the ranking sequence. In contrast, `DENSE_RANK()` assigns the same rank to duplicate rows and does not skip any numbers, ensuring there are no gaps in the sequence [1][2].\n\n**Example:**\nGiven a list of employees in the IT and HR departments, ordered by salary in descending order:\n\n- For `RANK()`, if two employees have the same salary, the next employee will receive a rank that skips the number that would have been assigned to the duplicate, creating a gap.\n- For `DENSE_RANK()`, if two employees have the same salary, they will both receive the same rank, and the next employee will receive the next sequential rank without any gaps [1][2].\n\nThis distinction is crucial when deciding which function to use based on whether you want to maintain a continuous ranking sequence or allow for gaps due to duplicate values [1][2].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -45,20 +45,18 @@
   },
   {
     "question": "What does COALESCE do in SQL?",
-    "answer": "COALESCE returns the first non-null value from a list of expressions, making it useful for handling NULL values in SQL queries. It can accept multiple expressions, evaluating them from left to right until it finds the first non-null value [1][2][4].",
+    "answer": "`COALESCE` in SQL returns the first non-null value from a list of expressions. It is used to handle NULL values effectively by providing a fallback value when the primary value is NULL. This function is part of the ANSI SQL standard and works across different database vendors, accepting multiple arguments [1][2].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
-    "complete": 0.5,
-    "missing": [
-      "It is used to replace NULLs with a default value"
-    ],
+    "complete": 1.0,
+    "missing": [],
     "retrieval": 1.0,
     "citations": true
   },
   {
     "question": "How do I find customers who never placed an order?",
-    "answer": "To find customers who have never placed an order, you can use a LEFT JOIN combined with a WHERE clause to filter out customers with no matching orders. Here is the SQL query:\n\n```sql\nSELECT c.*\nFROM customers c\nLEFT JOIN orders o ON c.customer_id = o.customer_id\nWHERE o.order_id IS NULL;\n```\n\nThis query ensures that all customers are listed, and those who have never placed an order will have a NULL value in the `order_id` column from the `orders` table. [1]",
+    "answer": "To find customers who have never placed an order, you can use a LEFT JOIN between the `customers` and `orders` tables and filter out those customers who do not have a corresponding entry in the `orders` table. Here is the SQL query:\n\n```sql\nSELECT c.*\nFROM customers c\nLEFT JOIN orders o ON c.customer_id = o.customer_id\nWHERE o.order_id IS NULL;\n```\n\nThis query ensures that all customers are listed, and those who have never placed an order will have `NULL` in the `order_id` column from the `orders` table. [2]",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -69,40 +67,40 @@
   },
   {
     "question": "Explain the difference between @Component and @Bean",
-    "answer": "The `@Component` and `@Bean` annotations in Spring serve different purposes:\n\n- **@Component**: This is a class-level annotation used to mark a class as a Spring-managed bean. Spring will automatically detect and manage such classes during component scanning. It is more generic and can be used on any Spring-managed class. [1]\n\n- **@Bean**: This is a method-level annotation used inside a `@Configuration` class. It tells Spring to create a bean using the method's return value, allowing for fine-grained control over bean creation. [1]\n\nIn summary, use `@Bean` when you need custom logic while creating the bean, and use `@Component` for automatic component scanning and management by Spring. [1]",
+    "answer": "The `@Component` and `@Bean` annotations in Spring serve different purposes:\n\n- **@Component**: This is a class-level annotation used to mark a class as a Spring-managed bean. It is detected during component scanning and is used for general-purpose components that do not fit a specific category like service, repository, or controller. You can use specific annotations like `@Service`, `@Repository`, or `@Controller` for better readability and role clarity [2].\n\n- **@Bean**: This is a method-level annotation used inside a `@Configuration` class. It tells Spring to create a bean using the method's return value, providing more flexibility as you control the bean creation manually [1].\n\nIn summary, use `@Bean` when you need fine-grained control over bean creation, and use `@Component` when you want Spring to manage the component automatically [1].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
     "complete": 1.0,
     "missing": [],
-    "retrieval": 0.6,
+    "retrieval": 0.8,
     "citations": true
   },
   {
     "question": "What does the volatile keyword do in Java?",
-    "answer": "The `volatile` keyword in Java ensures that changes made to a volatile variable by one thread are immediately visible to other threads. It guarantees visibility of the latest write across threads and prevents certain instruction reorderings, but it does not make compound operations atomic. For example:\n\n```java\nprivate volatile boolean running = true;\n```\n\nThis ensures that when `running` is set to `false` in one thread, the change is immediately visible to other threads that are checking the value of `running`. [1][2][3]",
+    "answer": "The `volatile` keyword in Java indicates that a variable's value can be modified by different threads. It ensures that changes made to a volatile variable by one thread are immediately visible to other threads, preventing per-CPU caching of stale values [1][2].\n\nFor example:\n```java\nprivate volatile boolean running = true;\n```\nWithout `volatile`, a thread might not see updates to the variable, leading to potential issues like infinite loops [2].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
     "complete": 1.0,
     "missing": [],
-    "retrieval": 1.0,
+    "retrieval": 0.8,
     "citations": true
   },
   {
     "question": "Why did my @Transactional method not roll back?",
-    "answer": "Your `@Transactional` method did not roll back for one of the following reasons:\n\n1. The exception thrown was a **checked exception**, and you did not explicitly set `rollbackFor` to include it [1][2].\n2. The method was called from within the same class, bypassing the Spring AOP proxy (self-invocation) [1][2].\n3. The method was not `public` [1].\n\nSelf-invocation is the most common cause [2].",
+    "answer": "Your `@Transactional` method did not roll back usually due to one of the following reasons:\n\n1. The exception thrown was a **checked exception** and you did not explicitly set `rollbackFor` to include it. By default, checked exceptions do not roll back the transaction [1].\n2. The method was called from inside the same class, bypassing the Spring AOP proxy mechanism, which is known as **self-invocation**. This is the most common cause [1].\n3. The method was not declared as `public`.",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
     "complete": 1.0,
     "missing": [],
-    "retrieval": 0.6,
+    "retrieval": 0.8,
     "citations": true
   },
   {
     "question": "What is the useEffect hook in React?",
-    "answer": "The `useEffect` hook in React allows you to run **side effects** — such as fetching data or updating the DOM — in a functional component. It takes a **callback function as its first argument**, which is called **after the component has rendered**. The second argument to `useEffect` is an array of dependencies. If this array is empty `[]`, the effect will only run once, when the component is first rendered [1].",
+    "answer": "The `useEffect` hook in React allows you to run **side effects** — such as fetching data or updating the DOM — in a functional component. It takes a **callback function as its first argument**, which is called **after the component has rendered**. The second argument to `useEffect` is an array of dependencies. If this array is empty `[]`, the effect will **only run once**, when the component is first rendered [1].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -113,7 +111,7 @@
   },
   {
     "question": "When should I use the useMemo hook?",
-    "answer": "You should use the `useMemo` hook for **genuinely expensive computations that measurably affect render time** — not for trivial arithmetic [2][3]. This helps in optimizing performance by memoizing a value and only re-computing it if its dependencies have changed [1].",
+    "answer": "You should use the `useMemo` hook for **genuinely expensive computations that measurably affect render time** — not for trivial arithmetic [3]. This helps in optimizing performance by memoizing a value and only re-computing it if its dependencies have changed [1].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -124,7 +122,7 @@
   },
   {
     "question": "How does the JavaScript event loop work?",
-    "answer": "The JavaScript event loop is a mechanism that allows single-threaded JavaScript to handle asynchronous tasks. It works by managing a call stack and a message queue (task queue) [1]. When a function is called, it is pushed onto the call stack, and if the function is asynchronous, its callback is placed in the message queue [1]. The event loop continuously checks if the call stack is empty [1][2][3]. If the call stack is empty, the event loop takes the next task from the message queue and places it on the call stack for execution [1][2][3]. This ensures that the JavaScript engine can handle multiple tasks without blocking the execution of other tasks [1][2][3].\n\nAdditionally, there is a microtask queue with higher priority for Promise callbacks [1][2]. The event loop drains all microtasks before moving on to macrotasks (like `setTimeout` callbacks) [1][2].\n\nFor example, consider the following code snippet:\n```javascript\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n```\nThis will output `1, 4, 3, 2` because synchronous code runs first (`1`, `4`), followed by the microtask queue (`3`), and finally the macrotask queue (`2`) [2].",
+    "answer": "The JavaScript event loop is a mechanism that allows single-threaded JavaScript to handle asynchronous tasks efficiently. It works by managing a call stack and a message queue (also known as a task queue). When a function is called, it is pushed onto the call stack. The call stack operates on a last-in, first-out (LIFO) basis [1].\n\nThird-party processes, such as HTTP requests, timers, and DOM events, are handled outside the JavaScript thread by the browser's Web APIs. Once these processes complete, their corresponding callbacks are placed in the message queue [1].\n\nThe event loop continuously checks if the call stack is empty. If it is, the event loop takes the next task from the message queue and places it onto the call stack for execution [1][2]. This ensures that the JavaScript engine can handle multiple tasks without blocking the execution of other tasks.\n\nAdditionally, there is a microtask queue with higher priority for tasks like Promise callbacks. The event loop drains the microtask queue completely before moving on to the macrotask queue (message queue) [2].\n\nFor example, if you have a `setTimeout(fn, 0)` function, it will not run immediately even though the delay is set to 0 milliseconds. Instead, it waits until the call stack is completely empty before the event loop can move the callback onto the call stack [3].\n\nThis process allows JavaScript to handle asynchronous operations smoothly, making it feel like it is multitasking despite being single-threaded [1].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -146,7 +144,7 @@
   },
   {
     "question": "What is the difference between debouncing and throttling?",
-    "answer": "**Debouncing** waits until the user stops firing events for a specified period and then runs the function once. This is useful for operations like \"search-as-you-type\" where you want to wait for the user to finish typing before performing an action [1].\n\n**Throttling** ensures that a function runs at most once every N milliseconds, regardless of how many times it is called. This is beneficial for events like scroll or resize handlers where you want to limit the frequency of function calls to improve performance [1].\n\nFor implementation, both techniques can be used with libraries like lodash, which provides `throttle` and `debounce` functions [2]. Additionally, custom implementations can be created as shown below:\n\n- **Debounce Implementation:**\n  ```javascript\n  function debounce(fn, delay) {\n    let timer;\n    return function (...args) {\n      clearTimeout(timer);\n      timer = setTimeout(() => fn.apply(this, args), delay);\n    };\n  }\n  ```\n  [3]\n\n- **Throttle Implementation:**\n  ```javascript\n  function throttle(fn, limit) {\n    let waiting = false;\n    return function (...args) {\n      if (waiting) return;\n      fn.apply(this, args);\n      waiting = true;\n      setTimeout(() => waiting = false, limit);\n    };\n  }\n  ```",
+    "answer": "**Debouncing** waits until the user stops firing events for a specified period and then runs the function once, typically used in scenarios like \"search-as-you-type\" to prevent excessive API calls [1].\n\n**Throttling** ensures that a function runs at most once every N milliseconds, regardless of how many times it is called within that period. This is useful for events like scroll or resize handlers where continuous execution is not necessary [1].\n\nIn both cases, the goal is to optimize performance by reducing the frequency of expensive operations [2].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -168,18 +166,18 @@
   },
   {
     "question": "Explain the CAP theorem",
-    "answer": "The CAP theorem, also known as Brewer's theorem, asserts that it is impossible for a distributed data system to simultaneously provide all three guarantees: Consistency, Availability, and Partition Tolerance [1].\n\n- **Consistency (C)**: Every read receives the most recent write or an error [2].\n- **Availability (A)**: Every request (read or write) receives a non-error response, without guarantee that it contains the most recent write [2].\n- **Partition Tolerance (P)**: The system continues to operate despite an arbitrary number of messages being dropped (or delayed) by the network between nodes [2].\n\nSince network partitions are inevitable in distributed systems, the theorem effectively reduces to a choice between Consistency and Availability during a partition, given that Partition Tolerance is a mandatory requirement [1]. This means that real-world distributed systems must choose between CP (Consistency and Partition Tolerance) or AP (Availability and Partition Tolerance) [3].\n\nIn practical terms, this means that during a network partition, a system must decide whether to prioritize consistency (ensuring that all reads return the most recent write) or availability (ensuring that all requests receive a response, even if the data might be stale) [1].",
+    "answer": "The CAP theorem, also known as Brewer's theorem, states that it is impossible for a distributed data store to simultaneously guarantee all three of the following properties: **Consistency (C)**, **Availability (A)**, and **Partition Tolerance (P)** [1][2][3][4].\n\n- **Consistency (C)** means that every read receives the most recent write, or an error [1][2].\n- **Availability (A)** means that every request receives a non-error response, without guaranteeing it has the most recent write [1][2].\n- **Partition Tolerance (P)** means the system keeps operating despite dropped or delayed network messages between nodes [1][2].\n\nSince network partitions are inevitable in distributed systems, the real choice is between **Consistency and Partition Tolerance (CP)** or **Availability and Partition Tolerance (AP)** [1][2][3][4]. \n\n- **CP systems** prioritize consistency and partition tolerance, which means they may refuse or delay some requests to maintain consistency, such as in a banking system where the most recent balance must be accurate [1][4].\n- **AP systems** prioritize availability and partition tolerance, meaning they continue to respond to requests even if some responses might be stale, such as in a social media system where a like count can tolerate some delay [1][3][4].\n\nIn summary, the CAP theorem highlights the trade-offs in designing distributed systems, emphasizing that a system can only guarantee two out of the three properties at any given time [1][2][3][4].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
     "complete": 1.0,
     "missing": [],
-    "retrieval": 0.8,
+    "retrieval": 1.0,
     "citations": true
   },
   {
     "question": "What is consistent hashing?",
-    "answer": "Consistent Hashing is a hashing technique that distributes data across a cluster of nodes in such a way that only a small portion of the data needs to be reassigned when nodes are added or removed. This technique minimizes the impact of changes in the cluster size, ensuring efficient data distribution and reducing unnecessary data movement. [1][2]\n\nThe process involves:\n1. **Hash Space**: A fixed circular space or \"ring\" ranging from 0 to 2^n-1.\n2. **Mapping Servers**: Each server is mapped to one or more points on this ring using a hash function.\n3. **Mapping Data**: Each data item is hashed onto the ring.\n4. **Data Assignment**: A data item is stored on the first server encountered while moving clockwise on the ring from the item's position. [1][2]\n\nVirtual nodes can be used to improve load distribution evenness, giving each physical node multiple positions on the ring, which makes the impact of adding or removing a node more proportionally fair across all remaining nodes. [2][5]",
+    "answer": "Consistent hashing is a technique used to distribute data across a cluster of nodes such that adding or removing a node affects only a small portion of the data. It involves hashing both keys and servers onto a conceptual ring, where each key is assigned to the first server found moving clockwise from its position on the ring. This method helps in balancing the load evenly across nodes by using virtual nodes, which are multiple points assigned to each server [2][4][5].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -190,7 +188,7 @@
   },
   {
     "question": "How does database sharding work?",
-    "answer": "Database sharding is a horizontal scaling technique that splits a large database into smaller, independent pieces called shards. These shards are distributed across multiple servers or nodes, each responsible for handling a specific subset of the data [1].\n\nThe process involves selecting a shard key, which determines how data is distributed across shards. Common shard keys include fields like `user_id` [2]. The shard key is used in conjunction with a sharding strategy, such as range-based, hash-based, or directory-based, to determine which shard a given row lives on [2].\n\nIn a technical explanation, a hash-based sharding scheme might distribute data using a formula like `hash(user_id) % 4` to determine which of the four shards a particular user record should be stored in [2].\n\nQueries that are filtered by the shard key can be directed to the correct shard, improving performance. However, queries not filtered by the shard key must fan out across all shards, which is significantly more expensive [2].\n\nSharding helps improve performance and load distribution, avoiding single server bottlenecks and enhancing high availability and fault tolerance [3].",
+    "answer": "Database sharding is a horizontal scaling technique that splits a large database into smaller, independent pieces called shards, each residing on separate servers. Each shard is responsible for a subset of the data, which helps in distributing the load and improving query performance [3].\n\nThe process involves selecting a shard key, which is a column in the database that determines how data is distributed across the shards. A good shard key should have high cardinality and spread writes evenly to avoid creating \"hot\" shards where all new writes go to a single shard [4].\n\nIn a sharded database system, a router (often called `mongos` in MongoDB) is used to direct queries to the appropriate shard based on the shard key [4]. This allows the system to scale out by adding more shards as the data grows, thereby reducing the load on individual servers and improving query speed [3].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -201,7 +199,7 @@
   },
   {
     "question": "What does strict turn on in tsconfig?",
-    "answer": "The `strict` flag in `tsconfig.json` turns on the following flags:\n\n- `strictNullChecks`\n- `noImplicitAny`\n- `strictFunctionTypes`\n- `strictPropertyInitialization`\n- `strictBindCallApply`\n- `useUnknownInCatchVariables`\n- `noImplicitThis`\n- `alwaysStrict`\n\n`noUncheckedIndexedAccess` is not included in the `strict` bundle but should be added separately if desired [5].",
+    "answer": "The `strict` flag in `tsconfig.json` turns on the following flags:\n\n- `strictNullChecks`\n- `noImplicitAny`\n- `strictFunctionTypes`\n- `strictPropertyInitialization`\n- `strictBindCallApply`\n- `useUnknownInCatchVariables`\n- `noImplicitThis`\n- `alwaysStrict`\n\n`noUncheckedIndexedAccess` is not included in the `strict` bundle but can be added separately to ensure that indexed accesses like `arr[i]` return `T | undefined` [5].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -212,7 +210,7 @@
   },
   {
     "question": "How do I use groupby in pandas?",
-    "answer": "In Pandas, the `groupby()` method allows you to split the data into groups based on a column and then apply aggregation functions like `sum`, `mean`, `count`, etc. Here’s an example of how to use `groupby()`:\n\n```python\ndf = pd.read_csv('sales_data.csv')\ngrouped = df.groupby('region').agg({'sales': 'sum', 'profits': 'mean'})\nprint(grouped)\n```\n\nIn this example, the data is grouped by the 'region' column, and for each group, the sum of 'sales' and the mean of 'profits' are calculated [1].\n\nYou can also use `groupby()` with different functions per column and named aggregation for cleaner output column names:\n\n```python\ngrouped = df.groupby('region').agg(\n    total_sales=('sales', 'sum'),\n    average_profit=('profits', 'mean')\n)\nprint(grouped)\n```\n\nThis code snippet demonstrates how to use named aggregation to make the output column names more descriptive [1].\n\nFor more complex operations, you can use `apply()` or `pipe()` to perform free-form operations on each group:\n\n```python\ngrouped = df.groupby('region').apply(lambda x: x['sales'].sum() + x['profits'].mean())\n```\n\nThis example shows how to apply a custom function to each group [1].\n\nReferences:\n[1] STUDYNOTEs/pandas_notes.pdf › p. 48",
+    "answer": "In Pandas, the `groupby()` method allows you to split the data into groups based on a column and then apply aggregation functions like `sum`, `mean`, `count`, or custom aggregation. Here's an example:\n\n```python\ndf = pd.read_csv('sales_data.csv')\ngrouped = df.groupby('region').agg({'sales': 'sum', 'profits': 'mean'})\nprint(grouped)\n```\n\nThis code groups the data by the 'region' column and calculates the sum of 'sales' and the mean of 'profits' for each region [1].\n\nYou can also use `groupby()` with different functions per column and named aggregation for cleaner output column names [1].\n\nFor more detailed operations and methods related to `groupby()`, refer to the commands section in the notes [4].",
     "refusal_test": false,
     "grounded": true,
     "relevant": true,
@@ -225,9 +223,9 @@
   },
   {
     "question": "What is a baseline model in machine learning?",
-    "answer": "I couldn't find enough information in my documents.",
+    "answer": "In machine learning, a baseline model is the simplest model that predicts, often the existing hand-written rules. It serves several purposes: it proves that the system's components (loading, preprocessing, fitting, scoring) are correctly connected [1], sets a performance benchmark that more complex models must surpass [1], and is quick to develop and discard if necessary [1]. This approach helps in identifying issues such as missing features, poorly framed targets, noisy labels, or insufficient data for rare classes when a trained model underperforms compared to existing rules [1].",
     "refusal_test": true,
-    "refusal_ok": true
+    "refusal_ok": false
   },
   {
     "question": "How does the Rust borrow checker work?",

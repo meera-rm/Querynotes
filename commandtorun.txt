@@ -1,0 +1,131 @@
+Here's how to run the project **with and without RAGAS**:
+
+---
+
+## **WITHOUT RAGAS (Simple Setup)**
+
+**One-time setup:**
+```bash
+cd /Users/meera/Documents/MyVault/projects/my-first-rag
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install python-frontmatter transformers sentence-transformers \
+            langchain-huggingface langchain-chroma langchain-ollama langchain-openai
+
+# Local LLM
+ollama pull qwen2.5:14b
+```
+
+**Build the index (once, or when docs change):**
+```bash
+source .venv/bin/activate
+python index.py        # load + chunk documents → all_chunks.json
+python embed.py        # embed + store → chroma_db/
+```
+
+**Ask questions:**
+```bash
+source .venv/bin/activate
+
+# Interactive mode (type questions, 'exit' to quit)
+python rag.py
+
+# Single question
+python rag.py "How does LEFT JOIN work?"
+
+# See what it retrieves without calling LLM
+python rag.py --dry-run "How does LEFT JOIN work?"
+
+# Use different local model
+OLLAMA_MODEL=llama3.2:3b python rag.py
+```
+
+**Check retrieval:**
+```bash
+source .venv/bin/activate
+python search.py "How does LEFT JOIN work?"
+python search.py "How does LEFT JOIN work?" --rerank
+```
+
+**Evaluate (fast - no LLM):**
+```bash
+source .venv/bin/activate
+python eval.py         # hit rate @5, refusal rate → eval_log.csv
+```
+
+**Use web UI:**
+```bash
+source .venv/bin/activate
+streamlit run app.py    # opens http://localhost:8501
+```
+
+---
+
+## **WITH RAGAS (Full Evaluation)**
+
+**One-time setup (do both):**
+
+```bash
+# Main environment (same as above)
+source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
+pip install python-frontmatter transformers sentence-transformers \
+            langchain-huggingface langchain-chroma langchain-ollama langchain-openai
+deactivate
+
+# RAGAS environment (separate, no conflicts)
+python3 -m venv .venv-ragas
+source .venv-ragas/bin/activate
+pip install ragas datasets langchain-ollama langchain-huggingface \
+            sentence-transformers "langchain-community>=0.4,<0.4.2"
+deactivate
+```
+
+**Run RAGAS evaluation:**
+```bash
+# Step 1: Collect test questions + answers
+source .venv/bin/activate
+python collect_for_ragas.py    # → ragas_input.json
+deactivate
+
+# Step 2: Score with RAGAS
+source .venv-ragas/bin/activate
+python ragas_eval.py           # → ragas_results.json
+deactivate
+```
+
+**View results:**
+```bash
+cat ragas_results.json
+```
+
+---
+
+## **QUICK REFERENCE**
+
+| Task | Command |
+|------|---------|
+| Ask questions (no eval) | `source .venv/bin/activate && python rag.py "question"` |
+| Fast eval (retrieval only) | `source .venv/bin/activate && python eval.py` |
+| Full eval with LLM judge | `source .venv/bin/activate && python my_eval.py` |
+| RAGAS eval (retrieval + grading) | `source .venv/bin/activate && python collect_for_ragas.py && deactivate && source .venv-ragas/bin/activate && python ragas_eval.py && deactivate` |
+| Web UI | `source .venv/bin/activate && streamlit run app.py` |
+
+---
+
+## **Why RAGAS Needs Its Own Environment**
+
+RAGAS has dependency conflicts with the RAG (specifically `huggingface-hub` and `langchain-community` versions). Separate environments keep everything working.
+
+**Simple way to remember:**
+- `.venv` = run the RAG, ask questions, fast eval
+- `.venv-ragas` = detailed scoring (optional, only if you want benchmark metrics)
+
+Ready to run it?
+
+
+ragas_evaluation_linkedin.html (topic distribution, evaluation)
+
+ragas_json_view.html(RAgas metrics , llm judge scores, )

@@ -11,7 +11,7 @@
     "response":"`WHERE` filters rows before grouping, and it cannot use aggregate functions. In contrast, `HAVING` filters groups after grouping and can use aggregate functions to filter based on the results of the aggregation [2].\n\n| Aspect | WHERE | HAVING |\n|--------|-------|--------|\n| When it applies | Before grouping, on rows | After grouping, on groups |\n| Aggregates allowed | No | Yes |\n| Used with | `SELECT`, `UPDATE`, `DELETE` | `SELECT` with `GROUP BY` |\n\nFor example, to find departments with more than 2 employees, you would use `HAVING` because it filters groups after grouping based on an aggregate function:\n\n```sql\nSELECT Dept, COUNT(*) AS Total_Employees\nFROM Employee\nGROUP BY Dept\nHAVING COUNT(*) > 2;\n```\n\nThis query filters groups after the rows have been grouped by department and the count of employees in each department has been calculated [2].",
     "reference":"WHERE filters rows before grouping; HAVING filters groups after GROUP BY.",
     "faithfulness":1.0,
-    "answer_relevancy":0.8640084042,
+    "answer_relevancy":0.8871582439,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -27,7 +27,7 @@
     "response":"A LEFT JOIN returns every row from the left table and the matching rows from the right table. If there is no match, the right-side columns are filled with NULL values. This type of join is useful when you need to ensure that all rows from the left table are included in the result set, even if there are no corresponding rows in the right table [1].\n\nFor example, to list all customers and their transactions, even if they haven't made any transactions, you would use a LEFT JOIN:\n\n```sql\nSELECT c.customer_id, c.name, t.transaction_id, t.amount\nFROM customers c\nLEFT JOIN transactions t ON c.customer_id = t.customer_id;\n```\n\nIn this query, all customers are listed, and transactions are included only if they exist. Customers without transactions will have NULL values in the transaction columns [1].",
     "reference":"LEFT JOIN returns all rows from the left table and matching rows from the right; where there is no match, the right table's columns are NULL.",
     "faithfulness":1.0,
-    "answer_relevancy":0.8546523437,
+    "answer_relevancy":0.8546523678,
     "context_precision":0.8041666666,
     "context_recall":1.0
   },
@@ -43,7 +43,7 @@
     "response":"The `strict` flag in `tsconfig.json` turns on the following flags:\n\n- `strictNullChecks`\n- `noImplicitAny`\n- `strictFunctionTypes`\n- `strictPropertyInitialization`\n- `strictBindCallApply`\n- `useUnknownInCatchVariables`\n- `noImplicitThis`\n- `alwaysStrict`\n\n`noUncheckedIndexedAccess` is not included in the `strict` bundle but can be added separately to ensure that indexed accesses like `arr[i]` return `T | undefined` [5].",
     "reference":"strict is a tsconfig option that enables a family of strict type-checking options, including strictNullChecks and noImplicitAny.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9022966169,
+    "answer_relevancy":0.90229663,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -59,7 +59,7 @@
     "response":"The `@Component` and `@Bean` annotations in Spring serve different purposes:\n\n- **@Component**: This is a class-level annotation used to mark a class as a Spring-managed bean. It is detected during component scanning and is used for general-purpose components that do not fit a specific category like service, repository, or controller. You can use specific annotations like `@Service`, `@Repository`, or `@Controller` for better readability and role clarity [2].\n\n- **@Bean**: This is a method-level annotation used inside a `@Configuration` class. It tells Spring to create a bean using the method's return value, providing more flexibility as you control the bean creation manually [1].\n\nIn summary, use `@Bean` when you need fine-grained control over bean creation, and use `@Component` when you want Spring to manage the component automatically [1].",
     "reference":"@Component marks a class for automatic discovery by component scanning, while @Bean declares a method whose returned object Spring manages, useful when you cannot annotate the class.",
     "faithfulness":0.9,
-    "answer_relevancy":0.9212734948,
+    "answer_relevancy":0.9212734902,
     "context_precision":1.0,
     "context_recall":0.6666666667
   },
@@ -75,7 +75,7 @@
     "response":"The `@Transactional` annotation in Spring wraps a method in a database transaction, ensuring that all database operations within the method are treated as a single unit of work. If any operation fails, the transaction is rolled back, and if all operations succeed, the transaction is committed. This is implemented using proxies, meaning that calling a `@Transactional` method from another method in the same class bypasses the proxy and does not trigger the transaction [2][4].",
     "reference":"@Transactional makes Spring wrap a method in a transaction, committing on success and rolling back on unchecked exceptions by default.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9501735415,
+    "answer_relevancy":0.950173535,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -91,7 +91,7 @@
     "response":"In Java, a `HashMap` works internally by storing key-value pairs in an array of lists (buckets). When a key-value pair is inserted, the `HashMap` uses the key's `hashCode()` method to determine the bucket index in the array. This index is then used to place the entry in the corresponding bucket. If multiple entries hash to the same index, they are stored in a linked list or a tree structure within that bucket, depending on the load factor and the number of entries in the bucket [1].\n\nKey points about `HashMap` internal workings include:\n- It maintains a default capacity of 16 and a load factor of 0.75, which means it will resize when the number of entries exceeds 75% of the current capacity [1].\n- It allows one `null` key and multiple `null` values [1].\n- It is not synchronized, meaning it is not thread-safe and does not maintain any order of elements [1].\n\n```java\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"A\", 10);  \/\/ Adds a key-value pair\n```\n\nIn the above example, the `put` method is used to add a key-value pair to the `HashMap`. The key's `hashCode()` is used to determine the bucket index, and the value is stored in the corresponding bucket [1].\n\n```java\nmap.get(\"B\");  \/\/ Retrieves the value associated with the key \"B\"\n```\n\nThe `get` method retrieves the value associated with a given key by using the key's `hashCode()` to find the bucket and then searching within that bucket [1].\n\n```java\nmap.remove(\"B\");  \/\/ Removes the key-value pair associated with the key \"B\"\n```\n\nThe `remove` method removes the key-value pair associated with a given key by using the key's `hashCode()` to find the bucket and then removing the entry from that bucket [1].\n\n```java\nmap.containsKey(\"A\");  \/\/ Checks if the key \"A\" exists in the map\n```\n\nThe `containsKey` method checks if a given key exists in the `HashMap` by using the key's `hashCode()` to find the bucket and then searching within that bucket [1].\n\n```java\nmap.containsValue(30);  \/\/ Checks if the value 30 exists in the map\n```\n\nThe `containsValue` method checks if a given value exists in the `HashMap` by iterating through all the buckets and checking each entry [1].\n\n```java\nmap.keySet();  \/\/ Returns all keys as a Set\n```\n\nThe `keySet` method returns all keys in the `HashMap` as a `Set`, which can be used to iterate over the keys [1].\n\n```java\nmap.values();  \/\/ Returns all values\n```\n\nThe `values` method returns all values in the `HashMap` as a `Collection`, which can be used to iterate over the values [1].\n\n```java\nmap.entrySet();  \/\/ Returns all entries as a Set\n```\n\nThe `entrySet` method returns all entries in the `HashMap` as a `Set`, which can be used to iterate over the entries [1].\n\n```java\nmap.isEmpty();  \/\/ Checks if the map is empty\nmap.clear();  \/\/ Removes all entries from the map\n```\n\nThe `isEmpty` method checks if the `HashMap` is empty, and the `clear` method removes all entries from the `HashMap` [1].",
     "reference":"HashMap stores entries in an array of buckets chosen by the key's hash, chains colliding entries, and converts a crowded bucket into a tree.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9926549485,
+    "answer_relevancy":0.9925125969,
     "context_precision":0.7555555555,
     "context_recall":0.0
   },
@@ -107,7 +107,7 @@
     "response":"The `useEffect` hook in React allows you to run **side effects** \u2014 such as fetching data or updating the DOM \u2014 in a functional component. It takes a **callback function as its first argument**, which is called **after the component has rendered**. The second argument to `useEffect` is an array of dependencies. If this array is empty `[]`, the effect will **only run once**, when the component is first rendered [1].",
     "reference":"useEffect runs side effects after render, such as fetching data or subscribing, can return a cleanup function, and its dependency array controls when it re-runs.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9780579843,
+    "answer_relevancy":0.978136037,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -123,7 +123,7 @@
     "response":"The JavaScript event loop is a mechanism that allows single-threaded JavaScript to handle asynchronous tasks efficiently. It works by managing a call stack and a message queue (also known as a task queue). When a function is called, it is pushed onto the call stack. The call stack operates on a last-in, first-out (LIFO) basis [1].\n\nThird-party processes, such as HTTP requests, timers, and DOM events, are handled outside the JavaScript thread by the browser's Web APIs. Once these processes complete, their corresponding callbacks are placed in the message queue [1].\n\nThe event loop continuously checks if the call stack is empty. If it is, the event loop takes the next task from the message queue and places it onto the call stack for execution [1][2]. This ensures that the JavaScript engine can handle multiple tasks without blocking the execution of other tasks.\n\nAdditionally, there is a microtask queue with higher priority for tasks like Promise callbacks. The event loop drains the microtask queue completely before moving on to the macrotask queue (message queue) [2].\n\nFor example, if you have a `setTimeout(fn, 0)` function, it will not run immediately even though the delay is set to 0 milliseconds. Instead, it waits until the call stack is completely empty before the event loop can move the callback onto the call stack [3].\n\nThis process allows JavaScript to handle asynchronous operations smoothly, making it feel like it is multitasking despite being single-threaded [1].",
     "reference":"The event loop runs queued callbacks only when the call stack is empty, so asynchronous work does not block other code.",
     "faithfulness":1.0,
-    "answer_relevancy":0.8911454419,
+    "answer_relevancy":0.8911454612,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -137,7 +137,7 @@
     "response":"You should use the two pointers technique when dealing with sorted arrays or pair problems [2]. Examples of problems that can be solved using this approach include \"Two Sum II,\" \"3Sum,\" and \"Container With Most Water\" [2].",
     "reference":"Two pointers moves two indexes through a sorted array or list to find pairs or ranges in linear time instead of nested loops.",
     "faithfulness":0.6,
-    "answer_relevancy":0.7445422249,
+    "answer_relevancy":0.7458827147,
     "context_precision":0.5,
     "context_recall":1.0
   },
@@ -153,9 +153,9 @@
     "response":"Consistent hashing is a technique used to distribute data across a cluster of nodes such that adding or removing a node affects only a small portion of the data. It involves hashing both keys and servers onto a conceptual ring, where each key is assigned to the first server found moving clockwise from its position on the ring. This method helps in balancing the load evenly across nodes by using virtual nodes, which are multiple points assigned to each server [2][4][5].",
     "reference":"Consistent hashing places keys and servers on a hash ring so adding or removing a server remaps only a small fraction of keys.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9609385977,
+    "answer_relevancy":0.9806739942,
     "context_precision":1.0,
-    "context_recall":1.0
+    "context_recall":0.6666666667
   },
   {
     "user_input":"Explain the CAP theorem",
@@ -167,9 +167,9 @@
     ],
     "response":"The CAP theorem, also known as Brewer's theorem, states that it is impossible for a distributed data store to simultaneously guarantee all three of the following properties: **Consistency (C)**, **Availability (A)**, and **Partition Tolerance (P)** [1][2][3][4].\n\n- **Consistency (C)** means that every read receives the most recent write, or an error [1][2].\n- **Availability (A)** means that every request receives a non-error response, without guaranteeing it has the most recent write [1][2].\n- **Partition Tolerance (P)** means the system keeps operating despite dropped or delayed network messages between nodes [1][2].\n\nSince network partitions are inevitable in distributed systems, the real choice is between **Consistency and Partition Tolerance (CP)** or **Availability and Partition Tolerance (AP)** [1][2][3][4]. \n\n- **CP systems** prioritize consistency and partition tolerance, which means they may refuse or delay some requests to maintain consistency, such as in a banking system where the most recent balance must be accurate [1][4].\n- **AP systems** prioritize availability and partition tolerance, meaning they continue to respond to requests even if some responses might be stale, such as in a social media system where a like count can tolerate some delay [1][3][4].\n\nIn summary, the CAP theorem highlights the trade-offs in designing distributed systems, emphasizing that a system can only guarantee two out of the three properties at any given time [1][2][3][4].",
     "reference":"During a network partition a distributed system must choose between consistency and availability, since partition tolerance cannot be given up.",
-    "faithfulness":0.7692307692,
-    "answer_relevancy":0.7951916655,
-    "context_precision":1.0,
+    "faithfulness":0.8461538462,
+    "answer_relevancy":0.7908509496,
+    "context_precision":null,
     "context_recall":1.0
   },
   {
@@ -183,10 +183,10 @@
     ],
     "response":"In Pandas, the `groupby()` method allows you to split the data into groups based on a column and then apply aggregation functions like `sum`, `mean`, `count`, or custom aggregation. Here's an example:\n\n```python\ndf = pd.read_csv('sales_data.csv')\ngrouped = df.groupby('region').agg({'sales': 'sum', 'profits': 'mean'})\nprint(grouped)\n```\n\nThis code groups the data by the 'region' column and calculates the sum of 'sales' and the mean of 'profits' for each region [1].\n\nYou can also use `groupby()` with different functions per column and named aggregation for cleaner output column names [1].\n\nFor more detailed operations and methods related to `groupby()`, refer to the commands section in the notes [4].",
     "reference":"groupby splits a DataFrame by one or more columns, applies an aggregation to each group, and combines the results.",
-    "faithfulness":0.4285714286,
-    "answer_relevancy":0.8899068556,
+    "faithfulness":null,
+    "answer_relevancy":0.8925200352,
     "context_precision":null,
-    "context_recall":0.0
+    "context_recall":1.0
   },
   {
     "user_input":"What is the difference between RANK and DENSE_RANK?",
@@ -200,7 +200,7 @@
     "response":"`RANK()` assigns a unique rank to each row but skips the next rank after duplicates, creating gaps in the ranking sequence. In contrast, `DENSE_RANK()` assigns the same rank to duplicate rows and does not skip any numbers, ensuring there are no gaps in the sequence [1][2].\n\n**Example:**\nGiven a list of employees in the IT and HR departments, ordered by salary in descending order:\n\n- For `RANK()`, if two employees have the same salary, the next employee will receive a rank that skips the number that would have been assigned to the duplicate, creating a gap.\n- For `DENSE_RANK()`, if two employees have the same salary, they will both receive the same rank, and the next employee will receive the next sequential rank without any gaps [1][2].\n\nThis distinction is crucial when deciding which function to use based on whether you want to maintain a continuous ranking sequence or allow for gaps due to duplicate values [1][2].",
     "reference":"RANK leaves gaps in the numbering after tied values, while DENSE_RANK does not.",
     "faithfulness":null,
-    "answer_relevancy":0.8992187021,
+    "answer_relevancy":0.9286751817,
     "context_precision":1.0,
     "context_recall":0.6888888889
   },
@@ -216,7 +216,7 @@
     "response":"`COALESCE` in SQL returns the first non-null value from a list of expressions. It is used to handle NULL values effectively by providing a fallback value when the primary value is NULL. This function is part of the ANSI SQL standard and works across different database vendors, accepting multiple arguments [1][2].",
     "reference":"COALESCE returns the first non-NULL value among its arguments.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9440325812,
+    "answer_relevancy":0.9458556814,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -230,7 +230,7 @@
     "response":"You should use `ExecutorService` in Java when you want to manage a pool of threads to execute tasks concurrently, which helps in reusing worker threads instead of creating a new thread for each task. This approach limits concurrency, queues work, and allows for clean shutdown of threads [3].\n\nFor example, you can use `ExecutorService` to handle asynchronous task execution in web applications or any application where you need to manage multiple tasks efficiently without overwhelming system resources [2].",
     "reference":"ExecutorService manages a pool of threads that run submitted tasks, separating task submission from thread creation and lifecycle.",
     "faithfulness":0.2222222222,
-    "answer_relevancy":0.8765054,
+    "answer_relevancy":0.7105351007,
     "context_precision":0.8333333333,
     "context_recall":1.0
   },
@@ -246,7 +246,7 @@
     "response":"The `volatile` keyword in Java indicates that a variable's value can be modified by different threads. It ensures that changes made to a volatile variable by one thread are immediately visible to other threads, preventing per-CPU caching of stale values [1][2].\n\nFor example:\n```java\nprivate volatile boolean running = true;\n```\nWithout `volatile`, a thread might not see updates to the variable, leading to potential issues like infinite loops [2].",
     "reference":"volatile marks a variable that can be changed by different threads, and makes changes to it immediately visible to other threads.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9741672237,
+    "answer_relevancy":0.9729484742,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -262,7 +262,7 @@
     "response":"`Promise.all` is used to wait for all promises to resolve. It resolves when every promise provided to it resolves, and it rejects immediately if any one of the promises rejects [1][2].\n\nHere is an example of using `Promise.all`:\n```javascript\nPromise.all([fetchData1(), fetchData2()])\n  .then(([res1, res2]) => {\n    console.log(res1, res2);\n  })\n  .catch(err => console.error(\"At least one failed:\", err));\n```\n\nThis code waits for both `fetchData1` and `fetchData2` to complete. If both resolve successfully, the results are passed to the `.then()` block. If any of the promises reject, the `.catch()` block is executed with the error [2].",
     "reference":"Promise.all takes several promises and resolves with an array of their results in order, or rejects as soon as one of them rejects.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9246686736,
+    "answer_relevancy":0.9164369687,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -278,7 +278,7 @@
     "response":"To fill missing values in a DataFrame using `fillna()`, you can specify a value or method to replace `NaN` entries. Here are some examples:\n\n- Replace missing values with a specific value:\n  ```python\n  df['column'] = df['column'].fillna(value)\n  ```\n\n- Replace missing values with the median of the column:\n  ```python\n  h = df[\"hours_to_close\"]\n  h.fillna(h.median())\n  ```\n\n- Replace missing values with a dictionary mapping column names to fill values:\n  ```python\n  df.fillna({\"team\": \"unassigned\", \"hours_to_close\": 0})\n  ```\n\n- Forward fill (carry the last valid observation forward):\n  ```python\n  h.ffill()\n  ```\n\n- Backward fill (carry the next valid observation backward):\n  ```python\n  h.bfill()\n  ```\n\n- Interpolate missing values based on neighboring values:\n  ```python\n  h.interpolate()\n  ```\n\n- Use `combine_first()` to fill missing values from another DataFrame:\n  ```python\n  primary.combine_first(backup)\n  ```\n\nEach of these methods can be used to handle missing data effectively in Pandas [1][2][3][4].",
     "reference":"fillna replaces missing NaN values with a given value or with a method such as forward fill.",
     "faithfulness":0.7777777778,
-    "answer_relevancy":0.955162152,
+    "answer_relevancy":0.9551621535,
     "context_precision":1.0,
     "context_recall":1.0
   },
@@ -294,7 +294,7 @@
     "response":"To find customers who have never placed an order, you can use a LEFT JOIN between the `customers` and `orders` tables and filter out those customers who do not have a corresponding entry in the `orders` table. Here is the SQL query:\n\n```sql\nSELECT c.*\nFROM customers c\nLEFT JOIN orders o ON c.customer_id = o.customer_id\nWHERE o.order_id IS NULL;\n```\n\nThis query ensures that all customers are listed, and those who have never placed an order will have `NULL` in the `order_id` column from the `orders` table. [2]",
     "reference":"A LEFT JOIN followed by a WHERE condition that the right-side key IS NULL returns the left rows with no match, which is the anti-join pattern.",
     "faithfulness":0.8,
-    "answer_relevancy":0.9905120826,
+    "answer_relevancy":0.9905120794,
     "context_precision":1.0,
     "context_recall":0.0
   },
@@ -306,7 +306,7 @@
     "response":"To stop a function from firing on every keystroke, you need to avoid using the `oninput` event handler, which fires on every keystroke in an input field [1]. Instead, you can use other form events like `onchange`, which triggers when the user modifies or changes the value of a form element, but not necessarily on every keystroke [1].",
     "reference":"Debouncing delays the function until input has stopped for a set time, so it runs once instead of on every keystroke.",
     "faithfulness":0.5714285714,
-    "answer_relevancy":0.9750862775,
+    "answer_relevancy":0.9674929563,
     "context_precision":0.9999999999,
     "context_recall":1.0
   },
@@ -334,7 +334,7 @@
     "response":"A bank transfer should be treated as an all-or-nothing operation in a database to ensure that the transaction is atomic. This means that either both the debit from one account and the credit to another account are completed successfully, or if any part of the transaction fails, no changes are made to the database at all. This prevents the situation where money is deducted from one account but not credited to another, which would result in a loss of funds. The property of atomicity guarantees that the database remains in a consistent state, ensuring that the total amount of money is preserved across both accounts [1].",
     "reference":"A transaction makes the steps atomic, so either all succeed or all are rolled back, which keeps balances consistent.",
     "faithfulness":0.8571428571,
-    "answer_relevancy":0.8912646514,
+    "answer_relevancy":0.9483797149,
     "context_precision":0.9999999999,
     "context_recall":1.0
   },
@@ -362,7 +362,7 @@
     ],
     "response":"To read a CSV file into a PySpark DataFrame, you can use the `spark.read.csv` method with options to specify headers and schema inference:\n\n```python\ndf = spark.read.csv(\"data.csv\", header=True, inferSchema=True)\n```\n\nThis code snippet uses schema inference, which is convenient but may read the data an extra time and might guess the data types incorrectly. For better control and performance in production, you can define the schema explicitly:\n\n```python\nfrom pyspark.sql.types import StructType, StructField, StringType, IntegerType\n\nschema = StructType([\n    StructField(\"id\", IntegerType(), True),\n    StructField(\"name\", StringType(), True),\n    StructField(\"age\", IntegerType(), True)\n])\n\ndf = spark.read.schema(schema).csv(\"data.csv\", header=True)\n```\n\nExplicitly defining the schema provides full control over data types and can be more reliable in production [1].",
     "reference":"spark.read.csv with a path, header=True and inferSchema=True loads a CSV file into a DataFrame.",
-    "faithfulness":0.1666666667,
+    "faithfulness":0.8888888889,
     "answer_relevancy":0.9989502351,
     "context_precision":1.0,
     "context_recall":1.0
@@ -379,9 +379,9 @@
     "response":"Cross-Site Scripting (XSS) is a web security vulnerability that allows an attacker to inject malicious scripts into a webpage, which can steal sensitive data, hijack sessions, or perform actions on behalf of the user [1].\n\nTo prevent XSS, you can implement the following measures:\n\n- **Input Validation and Sanitization**: Validate and sanitize all user inputs. Remove or escape HTML and JavaScript code [1].\n- **Output Encoding**: Encode output based on context (HTML, JavaScript, URL, CSS) [1].\n- **Use Frameworks with Auto-Escaping**: Use secure frameworks like React, Angular, Vue which automatically escape output [1].\n- **HttpOnly and Secure Cookies**: Prevent cookie access through JavaScript and restrict execution of inline scripts using CSP headers [1].\n- **Avoid innerHTML**: Use textContent or safe DOM methods instead of innerHTML [1].\n- **Use Security Libraries**: Use libraries like DOMPurify to sanitize HTML content [1].\n- **Set X-XSS-Protection Header**: Enable browser's built-in XSS filter [1].\n\nThese practices help ensure that user-generated content is treated as potentially harmful until validated by the backend [4].",
     "reference":"XSS injects malicious scripts into web pages, and it is prevented by escaping output, validating input and using a Content Security Policy.",
     "faithfulness":1.0,
-    "answer_relevancy":0.8345352297,
+    "answer_relevancy":0.8365253805,
     "context_precision":0.8875,
-    "context_recall":0.0740740741
+    "context_recall":0.0617283951
   },
   {
     "user_input":"What is Spring Boot Actuator used for?",
@@ -395,7 +395,7 @@
     "response":"Spring Boot Actuator is used to provide production-ready features for monitoring and managing your application. It includes health checks, metrics collection (such as JVM, HTTP requests, and database performance), application information, and more. It also integrates well with monitoring tools like Prometheus and Grafana [1][2][3].",
     "reference":"Spring Boot Actuator exposes production-ready endpoints such as health and metrics for monitoring an application.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9192728379,
+    "answer_relevancy":0.9192728663,
     "context_precision":null,
     "context_recall":null
   },
@@ -411,7 +411,7 @@
     "response":"Database sharding is a horizontal scaling technique that splits a large database into smaller, independent pieces called shards, each residing on separate servers. Each shard is responsible for a subset of the data, which helps in distributing the load and improving query performance [3].\n\nThe process involves selecting a shard key, which is a column in the database that determines how data is distributed across the shards. A good shard key should have high cardinality and spread writes evenly to avoid creating \"hot\" shards where all new writes go to a single shard [4].\n\nIn a sharded database system, a router (often called `mongos` in MongoDB) is used to direct queries to the appropriate shard based on the shard key [4]. This allows the system to scale out by adding more shards as the data grows, thereby reducing the load on individual servers and improving query speed [3].",
     "reference":"Sharding splits data across several database instances by a shard key, so each instance holds only a subset of the rows.",
     "faithfulness":1.0,
-    "answer_relevancy":0.9579282369,
+    "answer_relevancy":0.9579282246,
     "context_precision":1.0,
     "context_recall":0.0
   },
@@ -428,7 +428,7 @@
     "reference":"A baseline model is a simple reference model, such as always predicting the majority class or the mean, used to judge whether a more complex model adds value.",
     "faithfulness":1.0,
     "answer_relevancy":1.0,
-    "context_precision":1.0,
+    "context_precision":0.9166666666,
     "context_recall":1.0
   },
   {
@@ -441,7 +441,7 @@
     "response":"**Debouncing** is a technique where you wait until the user stops firing events for a certain period before running a function. This is useful for operations like \"search-as-you-type\" where you want to wait for the user to finish typing before performing an action [1].\n\n**Throttling** involves running a function at most once every N milliseconds, regardless of how many times the event is fired. This is beneficial for events like scroll or resize handlers where you want to limit the frequency of function calls to improve performance [1].\n\nBoth techniques are used to optimize expensive operations such as API calls or event handlers to enhance performance [2].",
     "reference":"Debouncing waits until input stops for a set time before running, while throttling runs the function at most once per time interval.",
     "faithfulness":1.0,
-    "answer_relevancy":0.8789493247,
+    "answer_relevancy":0.9189372046,
     "context_precision":1.0,
     "context_recall":1.0
   }
